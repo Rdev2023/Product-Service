@@ -7,6 +7,8 @@ import lombok.*;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
+@Getter
+@Setter
 public class Product {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -14,4 +16,8 @@ public class Product {
 
     private String name;
     private double price;
+
+    public Object getId() {
+        return this.id;
+    }
 }

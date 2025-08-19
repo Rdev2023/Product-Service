@@ -24,5 +24,13 @@ public class ProductController {
     public Product createProduct(@RequestBody Product product) {
         return service.save(product);
     }
+
+    @GetMapping("/{id}")
+    public Product getProductId(@PathVariable Long id) {
+        return service.getAll()
+                      .stream()
+                      .filter(product -> product.getId().equals(id))
+                      .toList().get(0);
+    }
 }
 
